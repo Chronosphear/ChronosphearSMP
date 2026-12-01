@@ -1,0 +1,71 @@
+/* ChronosphearSMP — Black Clover season / midnight grimoire theme */
+:root{
+  --season-ink:#050409;
+  --season-panel:#0d0915;
+  --season-panel-2:#151020;
+  --season-purple:#9b5cff;
+  --season-violet:#7137c8;
+  --season-lilac:#d5b5ff;
+  --season-muted:#b9adc9;
+  --season-line:rgba(166,112,255,.28);
+}
+html{background:var(--season-ink)!important;scrollbar-color:#6f42a8 #08060d}
+body{
+  background-color:var(--season-ink)!important;
+  background-image:
+    radial-gradient(ellipse at 50% -15%,rgba(100,48,165,.22),transparent 48%),
+    radial-gradient(ellipse at 8% 42%,rgba(82,36,142,.12),transparent 36%),
+    radial-gradient(ellipse at 92% 70%,rgba(116,58,190,.10),transparent 34%)!important;
+  color:#f6f0ff!important;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.62;
+  background-image:
+    radial-gradient(2px 2px at 7% 13%,#d9baff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 19% 72%,#a978ff 98%,transparent),
+    radial-gradient(2px 2px at 31% 29%,#eee0ff 98%,transparent),
+    radial-gradient(1px 1px at 44% 84%,#bd91ff 98%,transparent),
+    radial-gradient(2px 2px at 58% 18%,#d9baff 98%,transparent),
+    radial-gradient(1px 1px at 69% 61%,#a978ff 98%,transparent),
+    radial-gradient(2px 2px at 83% 34%,#eee0ff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 94% 88%,#bd91ff 98%,transparent),
+    radial-gradient(1px 1px at 13% 48%,#a978ff 98%,transparent),
+    radial-gradient(1px 1px at 76% 9%,#caa5ff 98%,transparent);
+  background-size:390px 310px;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(135deg,transparent 49.8%,rgba(169,119,255,.18) 50%,transparent 50.2%);
+  background-size:180px 180px;
+}
+body>*{position:relative;z-index:1}
+header{background:rgba(5,4,9,.91)!important;border-color:var(--season-line)!important;backdrop-filter:blur(16px)}
+nav,.navbar{border-color:var(--season-line)!important}
+a{transition:color .2s ease,border-color .2s ease}
+a:hover{color:var(--season-lilac)!important}
+button,.button,.nav-button{
+  border-color:var(--season-line)!important;
+}
+button:not(.menu-button),.button-primary,.nav-button{
+  box-shadow:0 0 20px rgba(132,76,220,.13);
+}
+button:hover,.button:hover,.nav-button:hover{filter:brightness(1.13)}
+[class*="card"],.panel,.server-box,.directory-card,.kit,.category,.feature-main,.feature-side,.empty{
+  border-color:var(--season-line)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.2),0 0 24px rgba(113,55,200,.055);
+}
+input,textarea,select{
+  background-color:#090711!important;
+  border-color:var(--season-line)!important;
+  color:#f6f0ff!important;
+}
+input:focus,textarea:focus,select:focus{outline:1px solid rgba(173,127,255,.65)!important}
+.logo,.hero h1,.hero-title,h1,.section-heading h2{
+  text-shadow:0 0 28px rgba(147,91,255,.17);
+}
+footer{border-color:var(--season-line)!important}
+#star-background{opacity:.42;filter:hue-rotate(35deg) saturate(1.5)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
