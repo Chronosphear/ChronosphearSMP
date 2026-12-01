@@ -65,7 +65,7 @@ input:focus,textarea:focus,select:focus{outline:1px solid rgba(173,127,255,.65)!
   text-shadow:0 0 28px rgba(147,91,255,.17);
 }
 footer{border-color:var(--season-line)!important}
-#star-background{opacity:.42;filter:hue-rotate(35deg) saturate(1.5)}
+#star-background{opacity:.42;filter:hue-rotate(35deg) saturate(1.5);pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
