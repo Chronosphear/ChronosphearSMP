@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090710">
+  <meta name="description" content="Restricted staff announcement portal for ChronosphearSMP.">
+  <title>ChronosphearSMP | Admins Only</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon-sparkle.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090710;--card:rgba(24,13,39,.88);--purple:#a855f7;--pink:#ec4899;--light:#c084fc;--muted:#b9abc9;--border:rgba(192,132,252,.22);--green:#86efac}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:radial-gradient(circle at 15% 10%,rgba(110,40,180,.17),transparent 34%),radial-gradient(circle at 88% 42%,rgba(220,40,150,.08),transparent 34%),linear-gradient(180deg,#090710,#10091d 55%,#090710);color:#fff;font-family:Poppins,sans-serif}
+    a{color:inherit;text-decoration:none}
+    header{border-bottom:1px solid var(--border);background:rgba(9,7,16,.88)}
+    nav{max-width:1100px;min-height:72px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .logo{font:900 17px Orbitron,sans-serif;letter-spacing:1px;background:linear-gradient(90deg,#fff,var(--light),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .back{font-size:12px;color:#e9c8ff;font-weight:700}
+    main{max-width:940px;margin:auto;padding:70px 20px 90px}
+    .hero{text-align:center;margin-bottom:35px}
+    .eyebrow{font-size:10px;letter-spacing:4px;color:#e9b8ff;font-weight:800}
+    h1{font:900 clamp(29px,5vw,46px) Orbitron,sans-serif;margin:13px 0;background:linear-gradient(90deg,#fff,var(--light),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:610px;margin:auto;color:var(--muted);font-size:12px;line-height:1.9}
+    .panel{max-width:680px;margin:0 auto;padding:30px;border:1px solid var(--border);border-radius:17px;background:var(--card);box-shadow:0 18px 55px rgba(0,0,0,.22)}
+    .panel h2{font:700 17px Orbitron,sans-serif;margin-bottom:10px}
+    .sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:22px}
+    label{display:block;font-size:11px;color:#e9c8ff;font-weight:700;margin:14px 0 7px}
+    input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;background:rgba(5,4,10,.75);color:white;font:12px Poppins,sans-serif;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--light);box-shadow:0 0 0 3px rgba(168,85,247,.12)}
+    textarea{min-height:150px;resize:vertical;line-height:1.7}
+    select option{background:#10091d}
+    button{font:700 12px Poppins,sans-serif;cursor:pointer}
+    .primary{width:100%;margin-top:18px;padding:13px 18px;border:0;border-radius:9px;color:#fff;background:linear-gradient(90deg,var(--purple),var(--pink))}
+    .secondary{padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.04);color:#f0ddff}
+    .danger{border-color:rgba(248,113,113,.35);color:#fecaca}
+    .status{min-height:20px;margin-top:13px;font-size:11px;color:var(--muted);line-height:1.7}
+    .status.error{color:#fca5a5}.status.success{color:var(--green)}
+    .hidden{display:none!important}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .toolbar p{font-size:11px;color:var(--muted)}
+    .post{padding:17px;margin-top:13px;border:1px solid var(--border);border-radius:11px;background:rgba(0,0,0,.17)}
+    .post h3{font:700 13px Orbitron,sans-serif;margin:7px 0}
+    .post p{font-size:11px;color:var(--muted);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+    .meta{font-size:9px;color:#d8b4fe;letter-spacing:1px;text-transform:uppercase}
+    .post-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+    .editor-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .editor-actions button{flex:1}
+    .foot{text-align:center;color:#887994;font-size:10px;margin-top:28px}
+    @media(max-width:560px){main{padding:48px 14px 70px}.panel{padding:22px 17px}.logo{font-size:14px}}
+  </style>
+</head>
+<body>
+  <header><nav><a class="logo" href="./index.html">CHRONOSPHEAR</a><a class="back" href="./news.html">← Public News</a></nav></header>
+  <main>
+    <section class="hero"><div class="eyebrow">RESTRICTED STAFF AREA</div><h1>Admins Only</h1><p class="intro">Authorized staff can publish official announcements for the ChronosphearSMP community from this private portal.</p></section>
+
+    <section class="panel" id="login-panel">
+      <h2>Staff Access</h2>
+      <p class="sub">Enter the admin access code to continue. Access is verified securely by the server.</p>
+      <form id="login-form">
+        <label for="admin-code">Secret access code</label>
+        <input id="admin-code" type="password" autocomplete="current-password" required maxlength="256" placeholder="Enter your access code">
+        <button class="primary" id="login-button" type="submit">UNLOCK ADMIN PORTAL</button>
+      </form>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel hidden" id="dashboard-panel">
+      <div class="toolbar"><div><h2>Announcement Manager</h2><p>Create and manage public News page posts.</p></div><button class="secondary" id="logout-button" type="button">Log out</button></div>
+      <form id="post-form">
+        <input id="edit-id" type="hidden">
+        <label for="post-title">Announcement title</label>
+        <input id="post-title" maxlength="100" required placeholder="Example: New realm update">
+        <label for="post-category">Category</label>
+        <select id="post-category" required><option value="Server Updates">Server Updates</option><option value="Events">Events</option><option value="Maintenance">Maintenance</option></select>
+        <label for="post-body">Announcement details</label>
+        <textarea id="post-body" maxlength="8000" required placeholder="Write the confirmed announcement here..."></textarea>
+        <label for="post-status">Visibility</label>
+        <select id="post-status"><option value="true">Publish now</option><option value="false">Save as draft</option></select>
+        <div class="editor-actions"><button class="primary" id="save-button" type="submit">PUBLISH ANNOUNCEMENT</button><button class="secondary hidden" id="cancel-edit" type="button">Cancel edit</button></div>
+      </form>
+      <p class="status" id="editor-status" role="status" aria-live="polite"></p>
+      <div style="height:1px;background:var(--border);margin:25px 0"></div>
+      <h2>Existing Posts</h2>
+      <div id="posts-list"><p class="status">Loading announcements…</p></div>
+    </section>
+    <p class="foot">ChronosphearSMP · Staff tools are restricted to authorized administrators.</p>
+  </main>
+
+  <script>
+    // Public project settings only. Never put a service-role key or admin password here.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const API_URL = SUPABASE_URL + "/functions/v1/admin-api";
+    const $ = (id) => document.getElementById(id);
+    let sessionToken = sessionStorage.getItem("chronos_admin_session") || "";
+
+    function configured(){return SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("YOUR_");}
+    function setStatus(id,message,type=""){const el=$(id);el.textContent=message;el.className="status "+type;}
+    async function api(action,payload={}){
+      if(!configured()) throw new Error("The Supabase project URL and public anon key still need to be added to this page.");
+      const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify({action,token:sessionToken,...payload})});
+      const data=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+      if(!response.ok) throw new Error(data.error||"The request could not be completed.");
+      return data;
+    }
+    function showDashboard(){ $("login-panel").classList.add("hidden");$("dashboard-panel").classList.remove("hidden");loadPosts(); }
+    function showLogin(){ $("dashboard-panel").classList.add("hidden");$("login-panel").classList.remove("hidden"); }
+    function resetEditor(){ $("post-form").reset();$("edit-id").value="";$("cancel-edit").classList.add("hidden");$("save-button").textContent="PUBLISH ANNOUNCEMENT"; }
+    async function loadPosts(){
+      const target=$("posts-list");target.textContent="Loading announcements…";
+      try{
+        const data=await api("list");
+        target.replaceChildren();
+        if(!data.posts||!data.posts.length){target.textContent="No announcements or drafts yet.";return;}
+        data.posts.forEach(post=>{
+          const card=document.createElement("article");card.className="post";
+          const meta=document.createElement("div");meta.className="meta";meta.textContent=post.category+" · "+(post.published?"Published":"Draft");
+          const title=document.createElement("h3");title.textContent=post.title;
+          const body=document.createElement("p");body.textContent=post.body;
+          const actions=document.createElement("div");actions.className="post-actions";
+          const edit=document.createElement("button");edit.className="secondary";edit.type="button";edit.textContent="Edit";
+          edit.addEventListener("click",()=>{ $("edit-id").value=post.id;$("post-title").value=post.title;$("post-category").value=post.category;$("post-body").value=post.body;$("post-status").value=String(post.published);$("save-button").textContent="SAVE CHANGES";$("cancel-edit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+          const del=document.createElement("button");del.className="secondary danger";del.type="button";del.textContent="Delete";
+          del.addEventListener("click",async()=>{if(!confirm("Delete this announcement permanently?"))return;try{await api("delete",{id:post.id});await loadPosts();setStatus("editor-status","Announcement deleted.","success");}catch(e){setStatus("editor-status",e.message,"error");}});
+          actions.append(edit,del);card.append(meta,title,body,actions);target.append(card);
+        });
+      }catch(error){target.textContent=error.message;}
+    }
+    $("login-form").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("login-button");button.disabled=true;button.textContent="CHECKING…";setStatus("login-status","Verifying access…");
+      try{const result=await api("login",{password:$("admin-code").value});sessionToken=result.token;sessionStorage.setItem("chronos_admin_session",sessionToken);$("admin-code").value="";setStatus("login-status","Access granted.","success");showDashboard();}
+      catch(error){setStatus("login-status",error.message,"error");}
+      finally{button.disabled=false;button.textContent="UNLOCK ADMIN PORTAL";}
+    });
+    $("post-form").addEventListener("submit",async event=>{
+      event.preventDefault();const id=$("edit-id").value;const payload={title:$("post-title").value.trim(),category:$("post-category").value,body:$("post-body").value.trim(),published:$("post-status").value==="true"};
+      const button=$("save-button");button.disabled=true;button.textContent="SAVING…";setStatus("editor-status","Saving announcement…");
+      try{await api(id?"update":"create",{...payload,...(id?{id}:{})});resetEditor();setStatus("editor-status",payload.published?"Announcement published.":"Draft saved.","success");await loadPosts();}
+      catch(error){setStatus("editor-status",error.message,"error");}
+      finally{button.disabled=false;if(!$("edit-id").value)button.textContent="PUBLISH ANNOUNCEMENT";else button.textContent="SAVE CHANGES";}
+    });
+    $("cancel-edit").addEventListener("click",resetEditor);
+    $("logout-button").addEventListener("click",async()=>{try{await api("logout");}catch(_){}sessionToken="";sessionStorage.removeItem("chronos_admin_session");resetEditor();showLogin();setStatus("login-status","You have been logged out.","success");});
+    if(sessionToken)showDashboard();
+  </script>
+</body>
+</html>
