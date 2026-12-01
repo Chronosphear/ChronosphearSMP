@@ -842,32 +842,7 @@
       }
     }
 
-    /* CHRONOSPHEAR TYCOON */
-    .tycoon-panel{max-width:1100px;margin:auto;padding:25px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(24,13,39,.94),rgba(12,9,20,.94));box-shadow:0 15px 50px rgba(0,0,0,.25)}
-    .tycoon-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-    .tycoon-stat{padding:15px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.22)}
-    .tycoon-stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
-    .tycoon-stat strong{display:block;margin-top:5px;font-family:"Orbitron",sans-serif;font-size:clamp(17px,3vw,24px);color:#f2ddff}
-    .tycoon-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr);gap:16px}
-    .tycoon-subpanel{padding:17px;border:1px solid var(--border);border-radius:13px;background:rgba(5,4,10,.35)}
-    .tycoon-subpanel h3{font-family:"Orbitron",sans-serif;font-size:15px;margin-bottom:5px}
-    .tycoon-muted{color:var(--muted);font-size:11px}
-    .tycoon-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:15px}
-    .tycoon-plot{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:7px;border:1px solid rgba(192,132,252,.2);border-radius:10px;background:linear-gradient(145deg,rgba(75,43,105,.28),rgba(10,12,20,.8))}
-    .tycoon-plot .emoji{font-size:26px}.tycoon-plot strong{font-size:10px}.tycoon-plot small{font-size:9px;color:var(--muted)}
-    .tycoon-plot.empty{border-style:dashed;background:rgba(0,0,0,.16);color:#8f829c}.tycoon-plot.locked{opacity:.35}
-    .tycoon-shop{display:grid;gap:9px;margin-top:13px}
-    .tycoon-item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.025)}
-    .tycoon-item .emoji{font-size:24px}.tycoon-item-info{flex:1;min-width:0}.tycoon-item-info strong{display:block;font-size:11px}.tycoon-item-info small{display:block;color:var(--muted);font-size:10px}
-    .tycoon-button{border:1px solid rgba(192,132,252,.35);border-radius:8px;padding:8px 10px;background:rgba(168,85,247,.15);color:white;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
-    .tycoon-button:hover{background:rgba(168,85,247,.3)}.tycoon-button:disabled{opacity:.35;cursor:not-allowed}
-    .tycoon-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-    .tycoon-message{min-height:20px;margin-top:12px;color:#d9c1ff;font-size:11px}
-    .tycoon-goal{padding:12px;margin-top:12px;border-radius:10px;background:rgba(168,85,247,.08);border:1px solid var(--border);font-size:11px;color:var(--muted)}
-    @media(max-width:800px){.tycoon-layout{grid-template-columns:1fr}.tycoon-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:420px){.tycoon-panel{padding:13px}.tycoon-map{gap:5px}.tycoon-plot{min-height:80px;padding:4px}.tycoon-plot .emoji{font-size:21px}}
-
-  </style>
+    </style>
 </head>
 
 <body>
@@ -888,6 +863,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="./directory.html">Directory</a></li>
+        <li><a href="./tycoon.html">Tycoon</a></li>
         <li><a href="#server" class="nav-button">PLAY NOW</a></li>
       </ul>
     </nav>
@@ -1000,42 +976,6 @@
       </div>
     </section>
 
-
-    <!-- CHRONOSPHEAR TYCOON -->
-    <section id="tycoon">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span>Build your own empire</span>
-          <h2>Chronosphear Tycoon</h2>
-          <p>Start with a headquarters, construct your district, grow your population, and build a city that reaches beyond the stars.</p>
-        </div>
-        <div class="tycoon-panel reveal">
-          <div class="tycoon-stats">
-            <div class="tycoon-stat"><span>City funds</span><strong id="tycoon-money">$500</strong></div>
-            <div class="tycoon-stat"><span>Income / sec</span><strong id="tycoon-income">$2</strong></div>
-            <div class="tycoon-stat"><span>Population</span><strong id="tycoon-population">0</strong></div>
-            <div class="tycoon-stat"><span>City level</span><strong id="tycoon-level">1</strong></div>
-          </div>
-          <div class="tycoon-layout">
-            <div class="tycoon-subpanel">
-              <h3>Your District</h3><p class="tycoon-muted" id="tycoon-plots">4 / 16 building plots unlocked</p>
-              <div class="tycoon-map" id="tycoon-map" aria-label="Your city building map"></div>
-              <div class="tycoon-actions">
-                <button class="tycoon-button" id="tycoon-expand">Expand district · $350</button>
-                <button class="tycoon-button" id="tycoon-save">Save city</button>
-                <button class="tycoon-button" id="tycoon-reset">Start over</button>
-              </div>
-              <p class="tycoon-message" id="tycoon-message" role="status">Welcome, mayor. Your headquarters generates $2 per second.</p>
-            </div>
-            <aside class="tycoon-subpanel">
-              <h3>Construction</h3><p class="tycoon-muted">Choose the next building for your city.</p>
-              <div class="tycoon-shop" id="tycoon-shop"></div>
-              <div class="tycoon-goal" id="tycoon-goal">Build 3 buildings to reach City Level 2.</div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- STORE -->
 
@@ -1353,93 +1293,6 @@
       }, 3000);
     });
 
-
-    // CHRONOSPHEAR TYCOON — embedded in the server website
-    (() => {
-      const saveKey = "chronosphear-smp-tycoon-v1";
-      const buildingTypes = [
-        {id:"home",name:"Residential Block",emoji:"🏢",cost:120,income:1,pop:25,desc:"+25 population · +$1/sec"},
-        {id:"solar",name:"Solar Plant",emoji:"☀️",cost:180,income:5,pop:0,desc:"+$5/sec"},
-        {id:"shop",name:"Market Plaza",emoji:"🏬",cost:260,income:8,pop:10,desc:"+10 population · +$8/sec"},
-        {id:"lab",name:"Research Lab",emoji:"🔬",cost:420,income:13,pop:5,desc:"+5 population · +$13/sec"},
-        {id:"tower",name:"Skyline Tower",emoji:"🏙️",cost:700,income:22,pop:60,desc:"+60 population · +$22/sec"}
-      ];
-      const newCity = () => ({money:500,plots:4,buildings:[{id:"hq",name:"Chronosphear HQ",emoji:"✦",income:2,pop:0,level:1}]});
-      let city;
-      try {
-        const saved = JSON.parse(localStorage.getItem(saveKey) || "null");
-        city = saved && Number.isFinite(saved.money) && Array.isArray(saved.buildings) ? saved : newCity();
-      } catch { city = newCity(); }
-      const el = id => document.getElementById(id);
-      const money = value => "$" + Math.floor(value).toLocaleString();
-      const income = () => city.buildings.reduce((sum,b) => sum + b.income*b.level,0);
-      const population = () => city.buildings.reduce((sum,b) => sum + b.pop*b.level,0);
-      const level = () => 1 + Math.floor(Math.max(0,city.buildings.length-1)/3);
-      const message = text => { el("tycoon-message").textContent = text; };
-      const save = (quiet=false) => {
-        try { localStorage.setItem(saveKey,JSON.stringify(city)); if(!quiet) message("City saved in this browser."); }
-        catch { message("Save failed. Check your browser storage settings."); }
-      };
-      function render() {
-        el("tycoon-money").textContent=money(city.money);
-        el("tycoon-income").textContent=money(income());
-        el("tycoon-population").textContent=population().toLocaleString();
-        el("tycoon-level").textContent=level();
-        el("tycoon-plots").textContent=city.plots+" / 16 building plots unlocked";
-        const map=el("tycoon-map"); map.replaceChildren();
-        for(let i=0;i<16;i++){
-          const b=city.buildings[i], tile=document.createElement("div");
-          tile.className="tycoon-plot"+(i>=city.plots?" locked":b?"":" empty");
-          if(b){
-            const icon=document.createElement("div");icon.className="emoji";icon.textContent=b.emoji;
-            const name=document.createElement("strong");name.textContent=b.name;
-            const rank=document.createElement("small");rank.textContent="Level "+b.level;
-            tile.append(icon,name,rank);
-          } else if(i<city.plots){
-            const icon=document.createElement("div");icon.className="emoji";icon.textContent="＋";
-            const name=document.createElement("strong");name.textContent="Empty plot";
-            const hint=document.createElement("small");hint.textContent="Ready to build";
-            tile.append(icon,name,hint);
-          } else { tile.textContent="🔒"; }
-          map.append(tile);
-        }
-        const shop=el("tycoon-shop");shop.replaceChildren();
-        buildingTypes.forEach(type=>{
-          const row=document.createElement("div");row.className="tycoon-item";
-          const icon=document.createElement("div");icon.className="emoji";icon.textContent=type.emoji;
-          const info=document.createElement("div");info.className="tycoon-item-info";
-          const name=document.createElement("strong");name.textContent=type.name;
-          const details=document.createElement("small");details.textContent=type.desc+" · "+money(type.cost);
-          info.append(name,details);
-          const button=document.createElement("button");button.className="tycoon-button";button.textContent="Build";
-          button.disabled=city.buildings.length>=city.plots||city.money<type.cost;
-          button.addEventListener("click",()=>build(type.id));
-          row.append(icon,info,button);shop.append(row);
-        });
-        el("tycoon-expand").disabled=city.plots>=16||city.money<350;
-        el("tycoon-expand").textContent=city.plots>=16?"District fully expanded":"Expand district · "+money(350);
-        const remaining=3-((city.buildings.length-1)%3);
-        el("tycoon-goal").textContent=city.buildings.length>=16?"Your district is full. You have built every available plot!":"City goal: build "+remaining+" more building"+(remaining===1?"":"s")+" to reach City Level "+(level()+1)+".";
-      }
-      function build(id) {
-        const type=buildingTypes.find(item=>item.id===id);
-        if(!type||city.money<type.cost||city.buildings.length>=city.plots)return;
-        city.money-=type.cost;city.buildings.push({...type,level:1});
-        message(type.name+" constructed! Your city is growing.");render();save(true);
-      }
-      el("tycoon-expand").addEventListener("click",()=>{
-        if(city.plots>=16||city.money<350)return;
-        city.money-=350;city.plots=Math.min(16,city.plots+4);
-        message("District expanded! Four new building plots unlocked.");render();save(true);
-      });
-      el("tycoon-save").addEventListener("click",()=>save());
-      el("tycoon-reset").addEventListener("click",()=>{
-        if(!window.confirm("Start a new city? Your current saved city on this browser will be replaced."))return;
-        city=newCity();save(true);render();message("A new city has begun. Make it legendary!");
-      });
-      render();
-      window.setInterval(()=>{city.money+=income();render();save(true);},1000);
-    })();
 
     // FOOTER YEAR
 
