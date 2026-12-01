@@ -69,3 +69,47 @@ footer{border-color:var(--season-line)!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Deeper midnight palette: darker page sections, cards, and content panels. */
+:root{
+  --season-ink:#020106;
+  --season-panel:#07050c;
+  --season-panel-2:#0b0812;
+  --season-purple:#8750d8;
+  --season-violet:#51258f;
+  --season-lilac:#c7a3f5;
+  --season-muted:#a99bb9;
+  --season-line:rgba(139,91,201,.22);
+}
+html,body{background-color:#020106!important}
+body{
+  background-image:
+    radial-gradient(ellipse at 50% -18%,rgba(72,35,119,.13),transparent 48%),
+    radial-gradient(ellipse at 8% 42%,rgba(52,25,91,.07),transparent 36%),
+    radial-gradient(ellipse at 92% 70%,rgba(67,31,112,.06),transparent 34%)!important;
+}
+section{
+  background-color:rgba(3,2,7,.30);
+}
+section:nth-of-type(even){
+  background-color:rgba(8,5,14,.58);
+}
+[class*="card"],.panel,.server-box,.directory-card,.kit,.category,
+.feature-main,.feature-side,.empty,.application-panel,.rule{
+  background-color:rgba(7,5,12,.94)!important;
+  border-color:rgba(139,91,201,.22)!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.48),0 0 18px rgba(81,37,143,.045)!important;
+}
+.realm-card,.store-card,.staff-card,.category{
+  background:linear-gradient(155deg,rgba(12,8,19,.98),rgba(5,4,9,.98))!important;
+}
+.server-box{
+  background:linear-gradient(145deg,rgba(20,11,32,.94),rgba(5,4,9,.98))!important;
+}
+.feature-main,.feature-side{
+  background:linear-gradient(145deg,rgba(12,8,19,.98),rgba(5,4,9,.98))!important;
+}
+input,textarea,select{background-color:#05030a!important}
+header{background:rgba(2,1,6,.96)!important}
+footer{background:rgba(2,1,6,.94)!important}
