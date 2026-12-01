@@ -94,7 +94,7 @@
 
     <section aria-labelledby="latest-title">
       <div class="section-head"><span>Announcement feed</span><h2 id="latest-title">Latest Announcements</h2></div>
-      <div class="empty">
+      <div id="announcement-feed" class="empty" aria-live="polite">
         <div class="symbol">✧</div>
         <h3>No announcements published yet</h3>
         <p>There are no official posts to display right now. When ChronosphearSMP has a confirmed update to share, it will appear here.</p>
@@ -103,6 +103,43 @@
     </section>
   </main>
   <footer>© <span id="year"></span> ChronosphearSMP · Enter Another Realm</footer>
-  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent=new Date().getFullYear();
+    // Browser-safe Supabase settings. Never place a service-role key here.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    async function loadPublicAnnouncements(){
+      const feed=document.getElementById("announcement-feed");
+      if(!SUPABASE_URL.startsWith("https://") || SUPABASE_URL.includes("YOUR_") || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("YOUR_")) return;
+      try{
+        const response=await fetch(SUPABASE_URL+"/rest/v1/announcements?select=id,title,category,body,created_at&published=eq.true&order=created_at.desc",{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}});
+        if(!response.ok) throw new Error("Unable to load announcements.");
+        const posts=await response.json();
+        feed.replaceChildren();
+        if(!posts.length){
+          feed.className="empty";
+          const symbol=document.createElement("div");symbol.className="symbol";symbol.textContent="✧";
+          const title=document.createElement("h3");title.textContent="No announcements published yet";
+          const message=document.createElement("p");message.textContent="There are no official posts to display right now. When ChronosphearSMP has a confirmed update to share, it will appear here.";
+          feed.append(symbol,title,message);return;
+        }
+        feed.className="announcement-list";
+        posts.forEach(post=>{
+          const article=document.createElement("article");article.className="feature-main";article.style.marginBottom="14px";
+          const label=document.createElement("span");label.className="label";label.textContent=post.category;
+          const title=document.createElement("h2");title.textContent=post.title;
+          const body=document.createElement("p");body.textContent=post.body;body.style.whiteSpace="pre-wrap";
+          const date=document.createElement("p");date.className="note";date.textContent=new Date(post.created_at).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+          article.append(label,title,body,date);feed.append(article);
+        });
+      }catch(error){
+        feed.className="empty";
+        const title=document.createElement("h3");title.textContent="Announcements are temporarily unavailable";
+        const message=document.createElement("p");message.textContent="Please check back shortly.";
+        feed.replaceChildren(title,message);
+      }
+    }
+    loadPublicAnnouncements();
+  </script>
 </body>
 </html>
